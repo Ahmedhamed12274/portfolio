@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Hamed — Data Analyst</title>
+<meta name="description" content="Entry-level data analyst working in Power BI and SQL Server. Four end-to-end projects: three Power BI reports and one Python notebook.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ahmed Hamed — Data Analyst">
+<meta property="og:description" content="Entry-level data analyst working in Power BI and SQL Server. Four end-to-end projects: three Power BI reports and one Python notebook.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='600' fill='white' text-anchor='middle'%3EAH%3C/text%3E%3C/svg%3E">
+<style>
+/* Page-level rules only. Every class is prefixed pf- so it cannot match a kit class. */
+
+html, body, #root { margin: 0; min-height: 100%; }
+.pf-page, .pf-page *, .pf-page *::before, .pf-page *::after { box-sizing: border-box; }
+
+/* Page ground: a flat near-white, the way the reference reads. Set on the card as
+   well so the card's own padding carries the same ground as the content. */
+body, .file-card { background-color: #F7F8FA; background-image: none; }
+
+.pf-page {
+    --pf-ink: #0F1B2D;
+    --pf-muted: #64748B;
+    --pf-line: rgba(15, 27, 45, 0.10);
+    --pf-hair: rgba(15, 27, 45, 0.07);
+    --pf-accent: #2563EB;
+    --pf-accent-deep: #1D4ED8;
+    --pf-soft: rgba(37, 99, 235, 0.08);
+    --pf-radius: 22px;
+    --pf-radius-sm: 14px;
+    --pf-shadow: 0 1px 2px rgba(15, 27, 45, 0.04), 0 10px 30px rgba(15, 27, 45, 0.05);
+    --pf-display: var(--ds-font-text);
+    --pf-body: var(--ds-font-text);
+    --pf-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    color: var(--pf-ink);
+    font-family: var(--pf-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: normal;
+    padding-bottom: 4px;
+}
+
+.pf-page h1, .pf-page h2, .pf-page h3 {
+    margin: 0;
+    font-family: var(--pf-display);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    color: var(--pf-ink);
+    text-wrap: balance;
+}
+.pf-page p { margin: 0; }
+
+/* one surface, used by every block on the page */
+.pf-card, .pf-profile-card, .pf-skills, .pf-timeline, .pf-edu, .pf-contact {
+    background: #FFFFFF;
+    border: 1px solid var(--pf-hair);
+    border-radius: var(--pf-radius);
+    box-shadow: var(--pf-shadow);
+}
+
+/* ---------- top bar ---------- */
+.pf-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 14px 0 6px;
+}
+.pf-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px;
+    border: 1px solid var(--pf-hair);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 1px 2px rgba(15, 27, 45, 0.04);
+    backdrop-filter: blur(14px);
+}
+.pf-nav a {
+    padding: 8px 15px; border-radius: 999px;
+    color: var(--pf-muted); font-size: 14px; font-weight: 600; text-decoration: none;
+    transition: color 0.18s, background 0.18s;
+}
+.pf-nav a:hover, .pf-nav a:focus-visible { color: var(--pf-ink); background: rgba(15, 27, 45, 0.045); }
+.pf-menu {
+    display: none; position: relative; width: 44px; height: 40px; margin-left: auto;
+    padding: 0; border: 1px solid var(--pf-hair); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9); cursor: pointer;
+}
+.pf-menu span { position: absolute; left: 12px; display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--pf-ink); }
+.pf-menu span:first-child { top: 16px; }
+.pf-menu span:last-child { top: 22px; }
+.pf-mobile-nav {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 5;
+    display: flex; flex-direction: column; padding: 8px;
+    border-radius: 18px; background: #FFFFFF;
+    border: 1px solid var(--pf-hair);
+    box-shadow: 0 18px 40px rgba(15, 27, 45, 0.14);
+}
+.pf-mobile-nav a { padding: 13px 14px; border-radius: 12px; color: var(--pf-ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.pf-mobile-nav a:hover { background: rgba(15, 27, 45, 0.04); }
+
+/* ---------- profile card ---------- */
+.pf-hero { padding: 18px 0 clamp(18px, 2.4vw, 28px); }
+.pf-profile-card {
+    width: 100%; max-width: 720px; margin: 0 auto;
+    padding: clamp(20px, 3vw, 30px);
+}
+.pf-profile { display: flex; align-items: center; gap: 14px; }
+.pf-mark {
+    display: grid; place-items: center;
+    width: 54px; height: 54px; flex-shrink: 0;
+    border-radius: 15px;
+    background: linear-gradient(150deg, #1E40AF, #3B82F6);
+    color: #FFFFFF;
+    font-family: var(--pf-display);
+    font-size: 17px; font-weight: 700; letter-spacing: 0.01em;
+}
+.pf-profile-id { min-width: 0; }
+.pf-profile-name { font-size: 1.22rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.pf-profile-role { margin-top: 4px; color: #334155; font-size: 0.95rem; font-weight: 500; line-height: 1.45; text-wrap: pretty; }
+.pf-page p.pf-intro {
+    max-width: 52ch;
+    margin-top: clamp(18px, 2.6vw, 24px);
+    padding-top: clamp(18px, 2.6vw, 24px);
+    border-top: 1px solid var(--pf-hair);
+    color: #33415A;
+    font-size: clamp(1rem, 1.35vw, 1.08rem);
+    line-height: 1.65;
+}
+.pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-tag {
+    display: inline-flex; align-items: center; padding: 7px 11px;
+    border: 1px solid rgba(15, 27, 45, 0.10); border-radius: 999px;
+    background: #F8FAFC; color: #334155;
+    font-family: var(--pf-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;
+}
+
+/* ---------- sections ---------- */
+.pf-section { padding-top: clamp(38px, 5.5vw, 64px); }
+.pf-head { max-width: 44rem; margin-bottom: clamp(20px, 3vw, 30px); }
+.pf-head h2 { font-size: clamp(1.55rem, 2.9vw, 2.15rem); }
+.pf-head p { margin-top: 12px; max-width: 54ch; color: var(--pf-muted); font-size: clamp(0.95rem, 1.2vw, 1.02rem); }
+
+/* ---------- work ---------- */
+.pf-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.pf-card { display: flex; flex-direction: column; overflow: hidden; grid-column: span 6; }
+.pf-span-7 { grid-column: span 7; }
+.pf-span-5 { grid-column: span 5; }
+.pf-cover {
+    position: relative;
+    display: flex; flex-direction: column;
+    height: clamp(216px, 26vw, 300px);
+    padding: clamp(16px, 2.2vw, 22px) clamp(16px, 2.2vw, 22px) 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--pf-hair);
+    background: linear-gradient(152deg, var(--pf-cover-a), var(--pf-cover-b));
+}
+.pf-cover::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 95% at 6% -10%, var(--pf-cover-glow), transparent 62%);
+}
+.pf-cover-navy { --pf-cover-a: #081A33; --pf-cover-b: #12396A; --pf-cover-glow: rgba(88, 148, 255, 0.42); }
+.pf-cover-maroon { --pf-cover-a: #3B0C14; --pf-cover-b: #7B1E2B; --pf-cover-glow: rgba(232, 146, 126, 0.30); }
+.pf-cover-green { --pf-cover-a: #061D16; --pf-cover-b: #0E4A32; --pf-cover-glow: rgba(58, 216, 142, 0.28); }
+.pf-cover-indigo { --pf-cover-a: #171443; --pf-cover-b: #3E39A0; --pf-cover-glow: rgba(158, 148, 255, 0.40); }
+.pf-cover-head { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pf-cover-chip {
+    padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); color: #FFFFFF;
+    font-family: var(--pf-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pf-cover-tool {
+    color: rgba(255, 255, 255, 0.66);
+    font-family: var(--pf-mono); font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pf-cover-title {
+    position: relative; z-index: 1;
+    margin-top: 10px;
+    color: #FFFFFF; font-size: clamp(1.05rem, 1.8vw, 1.4rem); font-weight: 650;
+    line-height: 1.15; letter-spacing: -0.02em;
+}
+.pf-cover-window {
+    position: relative; z-index: 1;
+    flex: 1 1 auto; min-height: 0; margin-top: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.24); border-bottom: none; border-radius: 12px 12px 0 0;
+    background: #FFFFFF; overflow: hidden;
+    box-shadow: 0 -10px 34px rgba(4, 10, 22, 0.34);
+}
+.pf-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.pf-num .pf-sep { padding: 0 6px; }
+.pf-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: clamp(16px, 2.2vw, 22px); }
+.pf-num { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.pf-body h3 { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.24; }
+.pf-bullets { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.pf-bullets li { position: relative; padding-left: 15px; color: var(--pf-muted); font-size: 13.5px; line-height: 1.6; }
+.pf-bullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--pf-accent); opacity: 0.7; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pf-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--pf-hair); }
+.pf-view a { color: var(--pf-accent-deep); font-size: 13.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pf-view a:hover { text-decoration-thickness: 2px; }
+
+.pf-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid transparent; border-radius: 999px;
+    font-family: var(--pf-body); font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.pf-btn-quiet {
+    min-height: 40px; padding: 0 16px;
+    border-color: var(--pf-line); background: #FFFFFF; color: var(--pf-ink); font-size: 13.5px;
+}
+.pf-btn-quiet:hover { border-color: rgba(37, 99, 235, 0.45); color: var(--pf-accent-deep); background: #F8FAFF; }
+
+.pf-more { padding: 4px clamp(16px, 2.2vw, 22px) clamp(18px, 2.2vw, 22px); border-top: 1px solid var(--pf-hair); }
+.pf-more[hidden] { display: none; }
+.pf-sub {
+    margin: 18px 0 8px;
+    color: var(--pf-muted);
+    font-family: var(--pf-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.pf-note { color: var(--pf-muted); font-size: 13.5px; line-height: 1.6; max-width: 62ch; }
+.pf-toggle { margin: 16px 0 4px; }
+
+/* galleries */
+.pf-gallery { display: grid; grid-template-columns: 1fr; gap: 18px; margin: 14px 0 4px; }
+.pf-shot { margin: 0; }
+.pf-shot-open {
+    display: block; width: 100%; padding: 0;
+    border: 1px solid var(--pf-hair); border-radius: 12px;
+    background: #FFFFFF; overflow: hidden; cursor: zoom-in;
+}
+.pf-shot-open img { display: block; width: 100%; height: auto; }
+.pf-shot-cap { margin-top: 6px; color: var(--pf-muted); font-size: 12px; line-height: 1.5; }
+.pf-gallery-natural .pf-shot-open { max-width: 100%; background: #FFFFFF; }
+
+/* ---------- skills ---------- */
+.pf-skills {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 34px);
+    padding: clamp(20px, 3.2vw, 32px);
+}
+.pf-skill-col { display: grid; gap: clamp(20px, 2.6vw, 28px); align-content: start; }
+.pf-skill h3 { margin-bottom: 12px; font-size: 1rem; }
+.pf-chips .pf-tag { background: #F8FAFC; }
+
+/* ---------- experience ---------- */
+.pf-timeline { padding: clamp(20px, 3.2vw, 32px); }
+.pf-job { padding-block: 24px; border-top: 1px solid var(--pf-hair); }
+.pf-job:first-child { padding-top: 0; border-top: 0; }
+.pf-job:last-child { padding-bottom: 0; }
+.pf-when {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;
+    color: var(--pf-muted);
+    font-family: var(--pf-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.pf-sep { color: var(--pf-accent); padding: 0 2px; }
+.pf-job h3 { font-size: 1.2rem; }
+.pf-org { color: var(--pf-accent-deep); font-size: 14px; font-weight: 600; }
+.pf-bullets-job { max-width: 68ch; margin-top: 12px; }
+
+/* ---------- education ---------- */
+.pf-edu-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.pf-edu { grid-column: span 6; display: flex; flex-direction: column; padding: clamp(20px, 2.8vw, 30px); }
+.pf-edu:first-child { grid-column: span 7; }
+.pf-edu:last-child { grid-column: span 5; }
+.pf-edu h3 { font-size: 1.22rem; }
+.pf-edu-org { max-width: 46ch; margin-top: 6px; color: var(--pf-muted); font-size: 14px; font-weight: 500; line-height: 1.5; }
+.pf-gpa-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-top: auto; padding-top: 22px; }
+.pf-gpa { display: flex; flex-direction: column; }
+.pf-gpa-value { color: var(--pf-ink); font-family: var(--pf-display); font-size: clamp(2.1rem, 3.4vw, 2.8rem); font-weight: 650; line-height: 1; letter-spacing: -0.03em; }
+.pf-gpa-label { margin-top: 6px; color: var(--pf-muted); font-family: var(--pf-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; }
+.pf-edu-note { max-width: 22ch; color: var(--pf-muted); font-size: 13.5px; line-height: 1.5; }
+.pf-certs { display: grid; gap: 14px; margin: 16px 0 18px; padding: 0; list-style: none; }
+.pf-certs li { display: flex; flex-direction: column; gap: 3px; padding-left: 14px; border-left: 2px solid rgba(37, 99, 235, 0.32); }
+.pf-cert-name { font-size: 14.5px; font-weight: 700; }
+.pf-cert-meta { color: var(--pf-muted); font-size: 12.5px; }
+.pf-lang {
+    display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 14px;
+    border-top: 1px solid var(--pf-hair); color: var(--pf-muted); font-size: 13px;
+}
+
+/* ---------- contact ---------- */
+.pf-contact {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(24px, 4vw, 44px); align-items: center;
+    padding: clamp(24px, 4vw, 44px);
+}
+.pf-contact-copy h2 { max-width: 13ch; font-size: clamp(1.7rem, 3.3vw, 2.4rem); line-height: 1.08; }
+.pf-contact-copy p { max-width: 38ch; margin-top: 14px; color: var(--pf-muted); font-size: 15px; }
+.pf-contact-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pf-contact-link {
+    display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 62px;
+    padding: 13px 15px; border: 1px solid var(--pf-hair); border-radius: var(--pf-radius-sm);
+    background: #FAFBFC; text-decoration: none;
+}
+.pf-contact-link:hover { border-color: rgba(37, 99, 235, 0.3); background: #FFFFFF; }
+.pf-wide { grid-column: 1 / -1; }
+.pf-link-label { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.pf-link-value { color: var(--pf-ink); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- footer ---------- */
+.pf-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+    margin-top: clamp(34px, 5vw, 56px); padding-top: 20px; border-top: 1px solid var(--pf-hair);
+    color: var(--pf-muted); font-size: 13px;
+}
+.pf-footer a { color: var(--pf-muted); font-weight: 600; text-decoration: none; }
+.pf-footer a:hover { color: var(--pf-accent-deep); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+    .pf-grid { grid-template-columns: minmax(0, 1fr); }
+    .pf-span-7, .pf-span-5 { grid-column: auto; }
+    .pf-span-7 .pf-cover, .pf-span-5 .pf-cover { height: clamp(210px, 40vw, 280px); }
+    .pf-skills { grid-template-columns: minmax(0, 1fr); }
+    .pf-edu-grid { grid-template-columns: minmax(0, 1fr); }
+    .pf-edu, .pf-edu:first-child, .pf-edu:last-child { grid-column: auto; }
+    .pf-contact { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .pf-contact-copy h2 { max-width: 16ch; }
+}
+@media (max-width: 900px) {
+    .pf-top { justify-content: flex-end; }
+    .pf-nav { display: none; }
+    .pf-menu { display: block; margin-left: 0; }
+}
+@media (max-width: 640px) {
+    .pf-top { padding: 10px 0 4px; }
+    .pf-hero { padding-top: 12px; }
+    .pf-mark { width: 48px; height: 48px; border-radius: 13px; font-size: 15px; }
+    .pf-profile-name { font-size: 1.1rem; }
+    .pf-profile-role { font-size: 0.88rem; }
+    .pf-section { padding-top: 44px; }
+    .pf-contact-links { grid-template-columns: minmax(0, 1fr); }
+    .pf-wide { grid-column: auto; }
+    .pf-footer { justify-content: flex-start; }
+}
+@media (max-width: 430px) {
+    .pf-profile { flex-wrap: wrap; row-gap: 12px; }
+    .pf-profile-id { flex: 1 1 0; min-width: 0; }
+}
+.pf-profile-name, .pf-profile-role { overflow-wrap: normal; word-break: normal; hyphens: none; }
+@media (min-width: 768px) {
+    .pf-gallery-dense { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+
+/* ---- standalone shell (replaces the hosted File wrapper) ---- */
+/* Standalone shell: the hosted File wrapper's own layout, reproduced, plus the
+   viewer and closing note that the page used to get from the platform. */
+
+:root {
+    /* System stack in place of the platform's licensed typeface. */
+    --ds-font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { background: #F7F8FA; }
+body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+.page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px;
+    background: #F7F8FA;
+    color: #0F1B2D;
+    font-family: var(--ds-font-text);
+}
+
+[hidden] { display: none !important; }
+
+.pf-closing {
+    margin: 0;
+    padding-top: 18px;
+    color: var(--pf-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: 72ch;
+}
+
+/* Image viewer */
+.pf-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 18px 22px;
+    background: rgba(9, 15, 26, 0.94);
+    backdrop-filter: blur(3px);
+}
+.pf-viewer-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #F7F8FA;
+}
+.pf-viewer-title {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    opacity: 0.86;
+}
+.pf-viewer-close {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: #F7F8FA;
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 14px;
+    cursor: pointer;
+}
+.pf-viewer-close:hover { background: rgba(255, 255, 255, 0.12); }
+.pf-viewer-figure {
+    grid-column: 2;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.pf-viewer-img {
+    max-width: 100%;
+    max-height: calc(100vh - 150px);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+.pf-viewer-cap {
+    color: rgba(247, 248, 250, 0.78);
+    font-size: 12.5px;
+    text-align: center;
+}
+.pf-viewer-nav {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #F7F8FA;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.pf-viewer-nav:hover { background: rgba(255, 255, 255, 0.16); }
+.pf-viewer-prev { grid-column: 1; }
+.pf-viewer-next { grid-column: 3; }
+
+@media (max-width: 640px) {
+    .page { padding: 16px; }
+    .pf-viewer { grid-template-columns: 40px minmax(0, 1fr) 40px; padding: 10px 8px 16px; }
+    .pf-viewer-nav { width: 36px; height: 36px; font-size: 18px; }
+    .pf-viewer-img { max-height: calc(100vh - 130px); }
+}
+
+
+</style>
+</head>
+<body>
+<div class="page">
+<div class="pf-page">
+    <header class="pf-top">
+        <nav class="pf-nav" aria-label="Sections">
+            <a href="#work">Work</a>
+                        <a href="#skills">Skills</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" class="pf-menu" aria-expanded="false" aria-controls="pf-mobile-nav" aria-label="Menu" data-menu><span></span><span></span></button>
+        <div class="pf-mobile-nav" id="pf-mobile-nav" hidden>
+            <a href="#work" data-menu-link>Work</a>
+                        <a href="#skills" data-menu-link>Skills</a>
+                        <a href="#experience" data-menu-link>Experience</a>
+                        <a href="#contact" data-menu-link>Contact</a>
+        </div>
+    </header>
+
+    <section class="pf-hero" id="top">
+        <div class="pf-profile-card">
+            <div class="pf-profile">
+                <span class="pf-mark" aria-hidden="true">AH</span>
+                <div class="pf-profile-id">
+                    <p class="pf-profile-name">Ahmed Hamed</p>
+                    <p class="pf-profile-role">Data Analyst | Power BI • SQL Server • Advanced Excel • Python</p>
+                </div>
+            </div>
+            <p class="pf-intro">I turn raw data into meaningful insights through data cleaning, analysis, data modeling, and interactive dashboards. Passionate about discovering trends and helping businesses make data-driven decisions.</p>
+        </div>
+    </section>
+
+    <section class="pf-section" id="work">
+        <div class="pf-head">
+            <h2>Selected work</h2>
+            <p>Four projects from my CV: three Power BI reports and one Python notebook. Each Power BI card opens to the data model behind it and every page of its report; the notebook card opens to its charts.</p>
+        </div>
+        <div class="pf-grid">
+            <article class="pf-card pf-span-7" data-card>
+                <div class="pf-cover pf-cover-navy">
+                    <div class="pf-cover-head">
+                        <span class="pf-cover-chip">Project 01</span>
+                        <span class="pf-cover-tool">Power BI report</span>
+                    </div>
+                    <p class="pf-cover-title">Airlines</p>
+                    <div class="pf-cover-window">
+                        <img class="pf-cover-img" src="./air-03.jpg" alt="The network overview page of the airlines Power BI report: total airlines and routes, and routes by airline" loading="lazy">
+                    </div>
+                </div>
+                <div class="pf-body">
+                    <p class="pf-num">11 report pages</p>
+                    <h3>Airlines Analysis Project</h3>
+                    <ul class="pf-bullets"><li>Imported source datasets from Excel into SQL Server to centralize data for analytical processing.</li><li>Performed data profiling, cleaning, and transformation using SQL Server, and created clean SQL views for reporting.</li><li>Used SQL Server Integration Services (SSIS) to support ETL workflows and data integration.</li><li>Designed analytical data models to organize airline, route, safety, accident, and customer review data.</li><li>Developed interactive Power BI dashboards and DAX measures to analyze airline operations, route networks, aviation safety, and customer satisfaction.</li></ul>
+                    <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
+                    <div class="pf-foot">
+                        <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-01" data-toggle data-cta="Open the data model and all 11 pages">Open the data model and all 11 pages</button>
+                    </div>
+                </div>
+                <div class="pf-more" id="project-01" hidden>
+            <h4 class="pf-sub">Data model</h4>
+            <p class="pf-note">The model keeps separate fact tables for routes, passenger reviews, accident counts and review scores, and joins them to shared dimensions for airline, airport, aircraft and year. A bridge table links each route to its aircraft, and a word table sits behind the review text.</p>
+<div class="pf-gallery" data-gallery data-title="Airlines Analysis Project data model">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Power BI data model full size">
+                        <img src="./model-air.jpg" alt="Power BI model view for the airlines report" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Power BI data model</figcaption>
+                </figure>
+            </div>
+            <h4 class="pf-sub">Report pages</h4>
+            <p class="pf-note">All 11 pages of the report, from the home page through the deep dives to the data-quality notes.</p>
+<div class="pf-gallery" data-gallery data-title="Airlines Analysis Project, report pages">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Report home full size">
+                        <img src="./air-01.jpg" alt="Power BI report page: report home" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Report home</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Executive summary full size">
+                        <img src="./air-02.jpg" alt="Power BI report page: executive summary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Executive summary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Network overview full size">
+                        <img src="./air-03.jpg" alt="Power BI report page: network overview" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Network overview</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Country summary full size">
+                        <img src="./air-04.jpg" alt="Power BI report page: country summary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Country summary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Passenger reviews and satisfaction full size">
+                        <img src="./air-05.jpg" alt="Power BI report page: passenger reviews and satisfaction" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Passenger reviews and satisfaction</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Safety analysis full size">
+                        <img src="./air-06.jpg" alt="Power BI report page: safety analysis" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Safety analysis</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Airline scorecard full size">
+                        <img src="./air-07.jpg" alt="Power BI report page: airline scorecard" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Airline scorecard</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Airline profile full size">
+                        <img src="./air-08.jpg" alt="Power BI report page: airline profile" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Airline profile</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Safety deep dive full size">
+                        <img src="./air-09.jpg" alt="Power BI report page: safety deep dive" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Safety deep dive</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Airline deep dive full size">
+                        <img src="./air-10.jpg" alt="Power BI report page: airline deep dive" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Airline deep dive</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Documentation and data quality full size">
+                        <img src="./air-11.jpg" alt="Power BI report page: documentation and data quality" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Documentation and data quality</figcaption>
+                </figure>
+            </div>
+                </div>
+            </article>
+            <article class="pf-card pf-span-5" data-card>
+                <div class="pf-cover pf-cover-maroon">
+                    <div class="pf-cover-head">
+                        <span class="pf-cover-chip">Project 02</span>
+                        <span class="pf-cover-tool">Power BI report</span>
+                    </div>
+                    <p class="pf-cover-title">Car Sales</p>
+                    <div class="pf-cover-window">
+                        <img class="pf-cover-img" src="./car-01.jpg" alt="The sales overview page of the classic car sales Power BI report: totals, sales by month and sales by product line" loading="lazy">
+                    </div>
+                </div>
+                <div class="pf-body">
+                    <p class="pf-num">2 report pages</p>
+                    <h3>Car Sales &amp; Business Performance Analysis</h3>
+                    <ul class="pf-bullets"><li>Prepared and transformed sales data using Power Query for business analysis and reporting.</li><li>Designed a data model in Power BI and established relationships between relevant tables.</li><li>Developed interactive dashboards and DAX measures to analyze sales performance, customers, products, and orders.</li><li>Applied DAX Time Intelligence calculations to compare performance across periods and identify sales trends.</li></ul>
+                    <div class="pf-tags"><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
+                    <div class="pf-foot">
+                        <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-02" data-toggle data-cta="Open the data model and both pages">Open the data model and both pages</button>
+                    </div>
+                </div>
+                <div class="pf-more" id="project-02" hidden>
+            <h4 class="pf-sub">Data model</h4>
+            <p class="pf-note">FactOrders is the fact table, joined to products, employees, customers, offices and a date table. Payments joins on the customer and office keys.</p>
+<div class="pf-gallery" data-gallery data-title="Car sales data model">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Power BI data model full size">
+                        <img src="./model-car.jpg" alt="Power BI model view for the car sales report" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Power BI data model</figcaption>
+                </figure>
+            </div>
+            <h4 class="pf-sub">Report pages</h4>
+            <p class="pf-note">Both pages of the report: the sales overview and the products and orders view.</p>
+<div class="pf-gallery" data-gallery data-title="Car Sales &amp; Business Performance Analysis, report pages">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Sales overview full size">
+                        <img src="./car-01.jpg" alt="Power BI report page: sales overview" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Sales overview</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Products and orders full size">
+                        <img src="./car-02.jpg" alt="Power BI report page: products and orders" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Products and orders</figcaption>
+                </figure>
+            </div>
+                </div>
+            </article>
+            <article class="pf-card pf-span-5" data-card>
+                <div class="pf-cover pf-cover-green">
+                    <div class="pf-cover-head">
+                        <span class="pf-cover-chip">Project 03</span>
+                        <span class="pf-cover-tool">Power BI report</span>
+                    </div>
+                    <p class="pf-cover-title">Sales Analysis</p>
+                    <div class="pf-cover-window">
+                        <img class="pf-cover-img" src="./sales-01.jpg" alt="The executive summary page of the sales Power BI report: revenue, orders and customers, with revenue by month" loading="lazy">
+                    </div>
+                </div>
+                <div class="pf-body">
+                    <p class="pf-num">1 report page</p>
+                    <h3>Sales Analysis Project</h3>
+                    <ul class="pf-bullets"><li>Used Excel to organize, inspect, and analyze sales data.</li><li>Cleaned and transformed raw data using Power Query to improve data consistency and prepare it for reporting.</li><li>Built a data model in Power BI and created relationships to support connected analysis.</li><li>Developed interactive reports to monitor sales performance and present key business metrics.</li></ul>
+                    <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">Power BI</span><span class="pf-tag">Power Query</span><span class="pf-tag">Data Modeling</span></div>
+                    <div class="pf-foot">
+                        <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-03" data-toggle data-cta="Open the data model and the page">Open the data model and the page</button>
+                    </div>
+                </div>
+                <div class="pf-more" id="project-03" hidden>
+            <h4 class="pf-sub">Data model</h4>
+            <p class="pf-note">SALES is the fact table at the centre, with branch, career, customer, country region, promotion, payment method, order, product, inventory, returns, financial and interaction tables around it.</p>
+<div class="pf-gallery" data-gallery data-title="Sales data model">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Power BI data model full size">
+                        <img src="./model-sales.jpg" alt="Power BI model view for the sales analysis report" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Power BI data model</figcaption>
+                </figure>
+            </div>
+            <h4 class="pf-sub">Report page</h4>
+            <p class="pf-note">The report is one page: an executive summary of revenue, orders, customers, profit and quantity sold.</p>
+<div class="pf-gallery" data-gallery data-title="Sales Analysis Project, report page">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Executive summary full size">
+                        <img src="./sales-01.jpg" alt="Power BI report page: executive summary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Executive summary</figcaption>
+                </figure>
+            </div>
+                </div>
+            </article>
+            <article class="pf-card pf-span-7" data-card>
+                <div class="pf-cover pf-cover-indigo">
+                    <div class="pf-cover-head">
+                        <span class="pf-cover-chip">Project 04</span>
+                        <span class="pf-cover-tool">Python notebook</span>
+                    </div>
+                    <p class="pf-cover-title">Salary Prediction</p>
+                    <div class="pf-cover-window">
+                        <img class="pf-cover-img" src="./nb-00.jpg" alt="Distribution charts from the salary prediction notebook: education level, job title, years of experience, salary, country and race" loading="lazy">
+                    </div>
+                </div>
+                <div class="pf-body">
+                    <p class="pf-num">94.6% accuracy</p>
+                    <h3>Predictive Analytics for Global Salary Trends</h3>
+                    <ul class="pf-bullets"><li>Cleaned and preprocessed a dataset of 6,700+ records; engineered features to identify key salary determinants across occupation, age, gender, experience, and education.</li><li>Analyzed correlations between income and factors such as experience, job title, and education to extract actionable insights.</li><li>Built and optimized Decision Tree and Random Forest regression models to predict salaries, achieving 94.6% accuracy.</li></ul>
+                    <div class="pf-tags"><span class="pf-tag">Python</span><span class="pf-tag">Pandas</span><span class="pf-tag">NumPy</span><span class="pf-tag">Matplotlib</span><span class="pf-tag">Seaborn</span><span class="pf-tag">Scikit-learn</span></div>
+                    <div class="pf-foot">
+                        <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-04" data-toggle data-cta="Open the charts">Open the charts</button>
+                <span class="pf-view"><a href="https://nbviewer.org/github/Ahmedhamed12274/Salary-Prediction/blob/main/Salary%20Prediction.ipynb">View project</a></span>
+                    </div>
+                </div>
+                <div class="pf-more" id="project-04" hidden>
+            <h4 class="pf-sub">Key charts</h4>
+            <p class="pf-note">The correlation matrix, salary by education level, and the decision-tree R² curve by tree depth.</p>
+<div class="pf-gallery pf-gallery-natural" data-gallery data-title="Predictive Analytics for Global Salary Trends, key charts">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Correlation matrix full size">
+                        <img src="./nb-24.jpg" alt="Notebook chart: correlation matrix" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Correlation matrix</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Education level and salary full size">
+                        <img src="./nb-10.jpg" alt="Notebook chart: education level and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Education level and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Decision tree: R² by max depth full size">
+                        <img src="./nb-28.jpg" alt="Notebook chart: decision tree: r2 by max depth" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Decision tree: R² by max depth</figcaption>
+                </figure>
+            </div>
+            <div class="pf-toggle">
+                <button type="button" class="pf-btn pf-btn-quiet" data-allcharts>Show all 31 charts</button>
+            </div>
+            <div data-allcharts-panel hidden>
+<div class="pf-gallery pf-gallery-dense" data-gallery data-title="Salary notebook, all charts">
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Column distributions full size">
+                        <img src="./nb-00.jpg" alt="Notebook chart: column distributions" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Column distributions</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Gender distribution full size">
+                        <img src="./nb-01.jpg" alt="Notebook chart: gender distribution" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Gender distribution</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Age distribution full size">
+                        <img src="./nb-02.jpg" alt="Notebook chart: age distribution" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Age distribution</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Education level full size">
+                        <img src="./nb-03.jpg" alt="Notebook chart: education level" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Education level</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Job title full size">
+                        <img src="./nb-04.jpg" alt="Notebook chart: job title" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Job title</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Years of experience full size">
+                        <img src="./nb-05.jpg" alt="Notebook chart: years of experience" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Years of experience</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Country full size">
+                        <img src="./nb-06.jpg" alt="Notebook chart: country" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Country</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Race full size">
+                        <img src="./nb-07.jpg" alt="Notebook chart: race" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Race</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Age and salary full size">
+                        <img src="./nb-08.jpg" alt="Notebook chart: age and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Age and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Gender and salary full size">
+                        <img src="./nb-09.jpg" alt="Notebook chart: gender and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Gender and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Education level and salary full size">
+                        <img src="./nb-10.jpg" alt="Notebook chart: education level and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Education level and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Salary by job title and gender full size">
+                        <img src="./nb-11.jpg" alt="Notebook chart: salary by job title and gender" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Salary by job title and gender</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Experience and salary full size">
+                        <img src="./nb-12.jpg" alt="Notebook chart: experience and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Experience and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Country and salary full size">
+                        <img src="./nb-13.jpg" alt="Notebook chart: country and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Country and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Salary by job title, one panel per country full size">
+                        <img src="./nb-14.jpg" alt="Notebook chart: salary by job title, one panel per country" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Salary by job title, one panel per country</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Race and salary full size">
+                        <img src="./nb-15.jpg" alt="Notebook chart: race and salary" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Race and salary</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Salary vs years of experience full size">
+                        <img src="./nb-16.jpg" alt="Notebook chart: salary vs years of experience" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Salary vs years of experience</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Age distribution full size">
+                        <img src="./nb-17.jpg" alt="Notebook chart: age distribution" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Age distribution</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Average salary by country full size">
+                        <img src="./nb-18.jpg" alt="Notebook chart: average salary by country" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Average salary by country</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Gender distribution full size">
+                        <img src="./nb-19.jpg" alt="Notebook chart: gender distribution" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Gender distribution</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Job title distribution full size">
+                        <img src="./nb-20.jpg" alt="Notebook chart: job title distribution" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Job title distribution</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Salary variations by race full size">
+                        <img src="./nb-21.jpg" alt="Notebook chart: salary variations by race" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Salary variations by race</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Age vs years of experience full size">
+                        <img src="./nb-22.jpg" alt="Notebook chart: age vs years of experience" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Age vs years of experience</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Pairplot of all columns full size">
+                        <img src="./nb-23.jpg" alt="Notebook chart: pairplot of all columns" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Pairplot of all columns</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Correlation matrix full size">
+                        <img src="./nb-24.jpg" alt="Notebook chart: correlation matrix" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Correlation matrix</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open KNN: R² by neighbour count full size">
+                        <img src="./nb-25.jpg" alt="Notebook chart: knn: r2 by neighbour count" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">KNN: R² by neighbour count</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open KNN: R² by neighbour count full size">
+                        <img src="./nb-26.jpg" alt="Notebook chart: knn: r2 by neighbour count" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">KNN: R² by neighbour count</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Leaf size and R² full size">
+                        <img src="./nb-27.jpg" alt="Notebook chart: leaf size and r2" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Leaf size and R²</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Decision tree: R² by max depth full size">
+                        <img src="./nb-28.jpg" alt="Notebook chart: decision tree: r2 by max depth" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Decision tree: R² by max depth</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Random forest: R² vs max depth full size">
+                        <img src="./nb-29.jpg" alt="Notebook chart: random forest: r2 vs max depth" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Random forest: R² vs max depth</figcaption>
+                </figure>
+                <figure class="pf-shot">
+                    <button type="button" class="pf-shot-open" aria-label="Open Accuracy by max depth full size">
+                        <img src="./nb-30.jpg" alt="Notebook chart: accuracy by max depth" loading="lazy">
+                    </button>
+                    <figcaption class="pf-shot-cap">Accuracy by max depth</figcaption>
+                </figure>
+            </div>
+            </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="pf-section" id="skills">
+        <div class="pf-head">
+            <h2>What I work with</h2>
+            <p>Every tool below is named in my CV, grouped the way I use them from raw data to a finished report.</p>
+        </div>
+        <div class="pf-skills">
+            <div class="pf-skill-col">
+                    <div class="pf-skill">
+                        <h3>Business intelligence</h3>
+                        <div class="pf-chips"><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span><span class="pf-tag">Data modeling</span><span class="pf-tag">Excel</span><span class="pf-tag">Pivot Tables</span><span class="pf-tag">Power Pivot</span><span class="pf-tag">XLOOKUP</span><span class="pf-tag">INDEX-MATCH</span></div>
+                    </div>
+                    <div class="pf-skill">
+                        <h3>Data modeling and ETL</h3>
+                        <div class="pf-chips"><span class="pf-tag">Dimensional modeling</span><span class="pf-tag">Star schema</span><span class="pf-tag">Snowflake schema</span><span class="pf-tag">Galaxy schema</span><span class="pf-tag">Fact and dimension tables</span><span class="pf-tag">SSIS</span><span class="pf-tag">ETL and ELT</span><span class="pf-tag">Data extraction</span><span class="pf-tag">Transformation</span><span class="pf-tag">Data cleaning</span></div>
+                    </div>
+            </div>
+            <div class="pf-skill-col">
+                    <div class="pf-skill">
+                        <h3>SQL and Python</h3>
+                        <div class="pf-chips"><span class="pf-tag">SQL Server</span><span class="pf-tag">Joins</span><span class="pf-tag">CTEs</span><span class="pf-tag">Window functions</span><span class="pf-tag">Subqueries</span><span class="pf-tag">Views</span><span class="pf-tag">Stored procedures</span><span class="pf-tag">Indexing</span><span class="pf-tag">Python</span><span class="pf-tag">Pandas</span><span class="pf-tag">NumPy</span><span class="pf-tag">Matplotlib</span><span class="pf-tag">Seaborn</span><span class="pf-tag">Scikit-learn</span></div>
+                    </div>
+                    <div class="pf-skill">
+                        <h3>Tools and workflow</h3>
+                        <div class="pf-chips"><span class="pf-tag">Git</span><span class="pf-tag">GitHub</span><span class="pf-tag">Postman</span><span class="pf-tag">Visual Studio</span><span class="pf-tag">VS Code</span><span class="pf-tag">Agile</span><span class="pf-tag">SDLC</span></div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pf-section" id="experience">
+        <div class="pf-head">
+            <h2>Experience</h2>
+            <p>Training and hands-on work in data and backend development, straight from the CV.</p>
+        </div>
+        <div class="pf-timeline">
+                    <div class="pf-job">
+                        <p class="pf-when">June 2026 – December<span class="pf-sep" aria-hidden="true">·</span>Cairo, Egypt</p>
+                        <h3>Data Analyst Trainee</h3>
+                        <p class="pf-org">ROUTE Training Center</p>
+                        <ul class="pf-bullets pf-bullets-job"><li>Develop interactive Power BI dashboards to analyze business performance, track KPIs, and deliver actionable insights.</li><li>Apply Data Modeling techniques to structure datasets, establish table relationships, and build efficient analytical models.</li><li>Use advanced Excel functions, Pivot Tables, and Lookup formulas to process, organize, and analyze datasets.</li><li>Write SQL queries using SQL Server to retrieve, filter, join, aggregate, and analyze data.</li><li>Apply statistical analysis techniques to identify trends, patterns, and relationships within datasets.</li><li>Perform data cleaning and transformation using Excel and Power Query to improve data quality and reliability.</li><li>Create DAX measures and calculated columns to support business analysis and dynamic reporting.</li><li>Apply statistical analysis techniques and use Python for data exploration and analytical tasks in practical projects.</li></ul>
+                    </div>
+                    <div class="pf-job">
+                        <p class="pf-when">Jul 2023 – Sep 2023<span class="pf-sep" aria-hidden="true">·</span>Egypt</p>
+                        <h3>Backend Developer Intern</h3>
+                        <p class="pf-org">Information Technology Institute (ITI)</p>
+                        <ul class="pf-bullets pf-bullets-job"><li>Designed and optimized relational database schemas in SQL Server, improving query performance and data retrieval speed.</li><li>Applied database management best practices, including indexing and stored procedures, to strengthen data integrity. Developed scalable backend modules using ASP.NET, ensuring efficient integration between application layers.</li></ul>
+                    </div>
+        </div>
+    </section>
+
+    <section class="pf-section" id="education">
+        <div class="pf-head">
+            <h2>Education and certifications</h2>
+            <p>A computer science degree and the training that came after it.</p>
+        </div>
+        <div class="pf-edu-grid">
+            <div class="pf-edu">
+                <h3>BSc Computer Science</h3>
+                <p class="pf-org pf-edu-org">Faculty of Computers and Artificial Intelligence, Benha University</p>
+                <div class="pf-gpa-row">
+                    <div class="pf-gpa">
+                        <span class="pf-gpa-value">3.28</span>
+                        <span class="pf-gpa-label">GPA out of 4.0</span>
+                    </div>
+                    <p class="pf-edu-note">2020 – 2024. Graduation project graded excellent.</p>
+                </div>
+            </div>
+            <div class="pf-edu">
+                <h3>Certifications and training</h3>
+                <ul class="pf-certs">
+                    <li>
+                        <span class="pf-cert-name">Data Analysis Diploma</span>
+                        <span class="pf-cert-meta">ROUTE Training Center, June 2026 – December</span>
+                    </li>
+                    <li>
+                        <span class="pf-cert-name">Backend Development using .NET</span>
+                        <span class="pf-cert-meta">Summer Training, Information Technology Institute (ITI), Jul – Sep 2023</span>
+                    </li>
+                </ul>
+                <p class="pf-lang">Arabic: native<span class="pf-sep" aria-hidden="true">·</span>English: professional</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pf-section" id="contact">
+        <div class="pf-contact">
+            <div class="pf-contact-copy">
+                <h2>Let&rsquo;s put your data to work.</h2>
+                <p>Open to entry-level data analyst roles and freelance projects, in Cairo or remote.</p>
+            </div>
+            <div class="pf-contact-links">
+                <a class="pf-contact-link pf-wide" href="mailto:ahmedhamedsharaf@gmail.com">
+                    <span class="pf-link-label">Email</span>
+                    <span class="pf-link-value">ahmedhamedsharaf@gmail.com</span>
+                </a>
+                <a class="pf-contact-link" href="tel:+201201150596">
+                    <span class="pf-link-label">Phone</span>
+                    <span class="pf-link-value">+20 120 115 0596</span>
+                </a>
+                <a class="pf-contact-link" href="https://wa.me/201201150596">
+                    <span class="pf-link-label">WhatsApp</span>
+                    <span class="pf-link-value">+20 120 115 0596</span>
+                </a>
+                <a class="pf-contact-link pf-wide" href="https://www.linkedin.com/in/ahmed-hamed-811964407">
+                    <span class="pf-link-label">LinkedIn</span>
+                    <span class="pf-link-value">ahmed-hamed-811964407</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="pf-footer">
+        <p>© 2026 Ahmed Hamed</p>
+        <a href="#top">Back to top</a>
+    </footer>
+
+    <p class="pf-closing">Built from Ahmed's CV, the four project files and three Power BI model screenshots. Links checked 14 Dec 2026.</p>
+</div>
+</div>
+
+<div class="pf-viewer" id="pf-viewer" hidden>
+    <div class="pf-viewer-bar">
+        <p class="pf-viewer-title"></p>
+        <button type="button" class="pf-viewer-close" aria-label="Close">Close</button>
+    </div>
+    <button type="button" class="pf-viewer-nav pf-viewer-prev" aria-label="Previous">‹</button>
+    <figure class="pf-viewer-figure">
+        <img class="pf-viewer-img" alt="">
+        <figcaption class="pf-viewer-cap"></figcaption>
+    </figure>
+    <button type="button" class="pf-viewer-nav pf-viewer-next" aria-label="Next">›</button>
+</div>
+<script>
+// Page behaviour: card toggles, the notebook's "all charts" toggle, the mobile menu,
+// and an image viewer for every gallery. No dependencies.
+(function () {
+    'use strict';
+
+    // --- work cards -------------------------------------------------------
+    document.querySelectorAll('[data-card]').forEach(function (card) {
+        var toggle = card.querySelector('[data-toggle]');
+        var more = card.querySelector('.pf-more');
+        if (!toggle || !more) return;
+        var cta = toggle.getAttribute('data-cta') || toggle.textContent;
+        toggle.addEventListener('click', function () {
+            var open = more.hidden;
+            more.hidden = !open;
+            card.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.textContent = open ? 'Hide this project' : cta;
+        });
+    });
+
+    // --- the notebook's full chart grid ----------------------------------
+    document.querySelectorAll('[data-allcharts]').forEach(function (button) {
+        var panel = button.closest('.pf-more').querySelector('[data-allcharts-panel]');
+        if (!panel) return;
+        var total = panel.querySelectorAll('.pf-shot').length;
+        var showing = false;
+        button.addEventListener('click', function () {
+            showing = !showing;
+            panel.hidden = !showing;
+            button.textContent = showing ? 'Hide the ' + total + ' charts' : 'Show all ' + total + ' charts';
+        });
+    });
+
+    // --- mobile menu ------------------------------------------------------
+    var menu = document.querySelector('[data-menu]');
+    var mobileNav = document.getElementById('pf-mobile-nav');
+    if (menu && mobileNav) {
+        menu.addEventListener('click', function () {
+            var open = mobileNav.hidden;
+            mobileNav.hidden = !open;
+            menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                mobileNav.hidden = true;
+                menu.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    // --- image viewer -----------------------------------------------------
+    var viewer = document.getElementById('pf-viewer');
+    if (!viewer) return;
+    var viewerImg = viewer.querySelector('.pf-viewer-img');
+    var viewerCap = viewer.querySelector('.pf-viewer-cap');
+    var viewerTitle = viewer.querySelector('.pf-viewer-title');
+    var shots = [];
+    var index = 0;
+
+    function show(i) {
+        index = (i + shots.length) % shots.length;
+        var shot = shots[index];
+        viewerImg.src = shot.src;
+        viewerImg.alt = shot.alt;
+        viewerCap.textContent = shot.caption;
+        viewerTitle.textContent = shot.title + ' · ' + (index + 1) + ' / ' + shots.length;
+        viewer.querySelector('.pf-viewer-prev').hidden = shots.length < 2;
+        viewer.querySelector('.pf-viewer-next').hidden = shots.length < 2;
+    }
+
+    function close() {
+        viewer.hidden = true;
+        document.body.style.overflow = '';
+        viewerImg.removeAttribute('src');
+    }
+
+    document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+        var title = gallery.getAttribute('data-title') || '';
+        var figures = Array.prototype.slice.call(gallery.querySelectorAll('.pf-shot'));
+        var items = figures.map(function (figure) {
+            var img = figure.querySelector('img');
+            var cap = figure.querySelector('.pf-shot-cap');
+            return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', caption: cap ? cap.textContent : '', title: title };
+        });
+        figures.forEach(function (figure, i) {
+            var button = figure.querySelector('.pf-shot-open');
+            if (!button) return;
+            button.addEventListener('click', function () {
+                shots = items;
+                viewer.hidden = false;
+                document.body.style.overflow = 'hidden';
+                show(i);
+            });
+        });
+    });
+
+    viewer.querySelector('.pf-viewer-close').addEventListener('click', close);
+    viewer.querySelector('.pf-viewer-prev').addEventListener('click', function () { show(index - 1); });
+    viewer.querySelector('.pf-viewer-next').addEventListener('click', function () { show(index + 1); });
+    viewer.addEventListener('click', function (event) {
+        if (event.target === viewer) close();
+    });
+    document.addEventListener('keydown', function (event) {
+        if (viewer.hidden) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowRight') show(index + 1);
+        if (event.key === 'ArrowLeft') show(index - 1);
+    });
+})();
+
+</script>
+</body>
+</html>
