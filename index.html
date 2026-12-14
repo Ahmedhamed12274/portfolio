@@ -496,6 +496,15 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
 .pf-prose .pf-steps li::before { counter-increment: pf-step; content: counter(pf-step) "."; position: absolute; left: 0; top: 0; color: var(--pf-accent); font-family: var(--pf-mono); font-size: 11px; font-weight: 600; }
 .pf-sub2 { margin: 14px 0 6px; color: var(--pf-ink); font-family: var(--pf-display); font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
 .pf-sub2:first-child { margin-top: 0; }
+.pf-acc-h { margin: 0; }
+.pf-block.is-open .pf-acc-h { margin-bottom: 10px; }
+.pf-acc-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 3px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; text-align: left; }
+.pf-acc-btn:hover .pf-acc-label { color: var(--pf-ink); }
+.pf-acc-btn:focus-visible { outline: 2px solid var(--pf-accent); outline-offset: 4px; border-radius: 6px; }
+.pf-acc-icon { flex: 0 0 auto; width: 7px; height: 7px; margin: -4px 3px 0 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 0.24s ease; }
+.pf-block.is-open .pf-acc-icon { transform: rotate(-135deg); }
+.pf-acc-panel { overflow: hidden; transition: height 0.28s ease; }
+@media (prefers-reduced-motion: reduce) { .pf-acc-panel { transition: none; } }
 @media (max-width: 860px) { .pf-prose { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
 </style>
 </head>
@@ -553,43 +562,14 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                     <h3>Airline Data Analytics Project</h3>
                     <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
                     <div class="pf-prose">
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Overview</h4>
-                    <p>This project focuses on analyzing the airline industry from three main perspectives: airline network operations, aviation safety, and customer experience. The goal is to transform raw airline datasets into meaningful insights that help evaluate airline operations, understand accident patterns, and assess passenger satisfaction.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Business Questions</h4>
-                    <ul class="pf-bullets"><li>How is airline route coverage distributed across airlines and countries?</li><li>Which airlines have inactive or discontinued operations?</li><li>What patterns can be observed in aviation accidents over time?</li><li>Which airlines receive lower passenger ratings and recommendation rates?</li><li>How do safety records and customer reviews vary across airlines?</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
-                    <ul class="pf-bullets"><li>SQL Server – Data exploration, cleaning, and transformation.</li><li>SSIS – ETL and data integration.</li><li>Power BI – Interactive dashboards and reporting.</li><li>DAX – KPIs and analytical calculations.</li><li>Excel – Source datasets.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">My Approach</h4>
-                    <ol class="pf-steps"><li>Imported the source datasets from Excel into SQL Server.</li><li>Explored, cleaned, and transformed the data using SQL Server.</li><li>Created clean analytical views for reporting.</li><li>Developed ETL workflows using SSIS.</li><li>Designed the analytical data model.</li><li>Built interactive Power BI dashboards and DAX measures.</li></ol>
-                    </div>
-                    <div class="pf-block pf-block-wide">
-                    <h4 class="pf-sub">Analysis Areas</h4>
-                    <h5 class="pf-sub2">Airline Network Analysis</h5>
-                    <p>Analyzed airline operating status, route coverage, destinations, and network distribution.</p>
-                    <h5 class="pf-sub2">Aviation Safety Analysis</h5>
-                    <p>Explored accident records across airlines, airports, and time periods to understand accident patterns and safety indicators.</p>
-                    <h5 class="pf-sub2">Customer Reviews Analysis</h5>
-                    <p>Evaluated passenger ratings, review trends, and recommendation rates to understand customer experience across airlines.</p>
-                    </div>
-                    <div class="pf-block pf-block-wide">
-                    <h4 class="pf-sub">Key Insights</h4>
-                    <ul class="pf-bullets"><li>Only 2.55K of the 12.19K airlines in the dataset are still active; 9.64K are defunct, so the data is dominated by historical carriers.</li><li>Passenger sentiment has fallen: the average rating is 5.60 before 2020 but 3.32 from 2020 onward, and only 43.37% of passengers recommend.</li><li>Service scores average 2.81, weakest on WiFi (2.20) and ground service (2.43).</li><li>Of 919 recorded accidents, 478 were hull losses, with 394 fatal events and 8,940 fatalities.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Business Recommendations</h4>
-                    <ul class="pf-bullets"><li>Review airline network coverage to support route planning decisions.</li><li>Use accident trends to identify areas for further safety investigation.</li><li>Prioritize customer experience improvements based on passenger feedback.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Deliverables</h4>
-                    <ul class="pf-bullets"><li>Interactive Power BI dashboards.</li><li>SQL Server analytical views.</li><li>SSIS ETL workflows.</li><li>Data model and DAX measures.</li></ul>
-                    </div>
+                    <div class="pf-block is-open" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="true" aria-controls="p0-project-overview" data-acc-toggle><span class="pf-acc-label">Project Overview</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p0-project-overview" data-acc-panel><p>This project focuses on analyzing the airline industry from three main perspectives: airline network operations, aviation safety, and customer experience. The goal is to transform raw airline datasets into meaningful insights that help evaluate airline operations, understand accident patterns, and assess passenger satisfaction.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p1-business-questions" data-acc-toggle><span class="pf-acc-label">Business Questions</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p1-business-questions" data-acc-panel hidden><ul class="pf-bullets"><li>How is airline route coverage distributed across airlines and countries?</li><li>Which airlines have inactive or discontinued operations?</li><li>What patterns can be observed in aviation accidents over time?</li><li>Which airlines receive lower passenger ratings and recommendation rates?</li><li>How do safety records and customer reviews vary across airlines?</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p2-tools-technologies" data-acc-toggle><span class="pf-acc-label">Tools &amp; Technologies</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p2-tools-technologies" data-acc-panel hidden><ul class="pf-bullets"><li>SQL Server – Data exploration, cleaning, and transformation.</li><li>SSIS – ETL and data integration.</li><li>Power BI – Interactive dashboards and reporting.</li><li>DAX – KPIs and analytical calculations.</li><li>Excel – Source datasets.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p3-my-approach" data-acc-toggle><span class="pf-acc-label">My Approach</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p3-my-approach" data-acc-panel hidden><ol class="pf-steps"><li>Imported the source datasets from Excel into SQL Server.</li><li>Explored, cleaned, and transformed the data using SQL Server.</li><li>Created clean analytical views for reporting.</li><li>Developed ETL workflows using SSIS.</li><li>Designed the analytical data model.</li><li>Built interactive Power BI dashboards and DAX measures.</li></ol></div></div>
+                    <div class="pf-block pf-block-wide" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p4-analysis-areas" data-acc-toggle><span class="pf-acc-label">Analysis Areas</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p4-analysis-areas" data-acc-panel hidden><h5 class="pf-sub2">Airline Network Analysis</h5><p>Analyzed airline operating status, route coverage, destinations, and network distribution.</p><h5 class="pf-sub2">Aviation Safety Analysis</h5><p>Explored accident records across airlines, airports, and time periods to understand accident patterns and safety indicators.</p><h5 class="pf-sub2">Customer Reviews Analysis</h5><p>Evaluated passenger ratings, review trends, and recommendation rates to understand customer experience across airlines.</p></div></div>
+                    <div class="pf-block pf-block-wide" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p5-key-insights" data-acc-toggle><span class="pf-acc-label">Key Insights</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p5-key-insights" data-acc-panel hidden><ul class="pf-bullets"><li>Only 2.55K of the 12.19K airlines in the dataset are still active; 9.64K are defunct, so the data is dominated by historical carriers.</li><li>Passenger sentiment has fallen: the average rating is 5.60 before 2020 but 3.32 from 2020 onward, and only 43.37% of passengers recommend.</li><li>Service scores average 2.81, weakest on WiFi (2.20) and ground service (2.43).</li><li>Of 919 recorded accidents, 478 were hull losses, with 394 fatal events and 8,940 fatalities.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p6-business-recommendations" data-acc-toggle><span class="pf-acc-label">Business Recommendations</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p6-business-recommendations" data-acc-panel hidden><ul class="pf-bullets"><li>Review airline network coverage to support route planning decisions.</li><li>Use accident trends to identify areas for further safety investigation.</li><li>Prioritize customer experience improvements based on passenger feedback.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p7-project-deliverables" data-acc-toggle><span class="pf-acc-label">Project Deliverables</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p7-project-deliverables" data-acc-panel hidden><ul class="pf-bullets"><li>Interactive Power BI dashboards.</li><li>SQL Server analytical views.</li><li>SSIS ETL workflows.</li><li>Data model and DAX measures.</li></ul></div></div>
                     </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-01" data-toggle data-cta="Open the data model and all 11 pages">Open the data model and all 11 pages</button>
@@ -694,45 +674,14 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                     <h3>Car Sales &amp; Business Performance Analysis</h3>
                     <div class="pf-tags"><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
                     <div class="pf-prose">
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Overview</h4>
-                    <p>This project analyzes car sales data to understand business performance, evaluate sales trends, and explore the contribution of different products and customers to overall results. The objective is to turn sales data into actionable business insights through interactive Power BI reporting.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Business Questions</h4>
-                    <ul class="pf-bullets"><li>How does sales performance change over time?</li><li>Which products contribute most to overall sales?</li><li>Which customers contribute most to business performance?</li><li>Are there noticeable growth or decline patterns across different periods?</li><li>How can key performance indicators help monitor sales performance?</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
-                    <ul class="pf-bullets"><li>Power BI – Data analysis and interactive reporting.</li><li>DAX – Measures, KPIs, and analytical calculations.</li><li>Data Modeling – Relationships between data tables.</li><li>Time Intelligence – Period-over-period performance analysis.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">My Approach</h4>
-                    <ol class="pf-steps"><li>Explored the available sales data and its structure.</li><li>Designed the data model and established relationships between tables.</li><li>Created DAX measures to calculate sales KPIs.</li><li>Applied Time Intelligence calculations to compare performance across periods.</li><li>Designed interactive report pages to analyze sales and business performance.</li></ol>
-                    </div>
-                    <div class="pf-block pf-block-wide">
-                    <h4 class="pf-sub">Analysis Areas</h4>
-                    <h5 class="pf-sub2">Sales Performance</h5>
-                    <p>Analyzed sales trends and performance changes across different periods.</p>
-                    <h5 class="pf-sub2">Product Analysis</h5>
-                    <p>Evaluated product contributions to overall sales and identified important product categories.</p>
-                    <h5 class="pf-sub2">Customer Analysis</h5>
-                    <p>Explored customer contributions and purchasing patterns.</p>
-                    <h5 class="pf-sub2">Time-Based Analysis</h5>
-                    <p>Compared performance across periods to identify changes, growth, and decline patterns.</p>
-                    </div>
-                    <div class="pf-block pf-block-wide">
-                    <h4 class="pf-sub">Key Insights</h4>
-                    <ul class="pf-bullets"><li>Classic Cars is the strongest product line, and the 1992 Ferrari 360 Spider is the single best-selling product.</li><li>9.60M in sales and 3.83M profit came from 326 orders placed by just 122 customers, so a small set of accounts drives the result.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Business Recommendations</h4>
-                    <ul class="pf-bullets"><li>Monitor sales trends to support business planning.</li><li>Focus on products that contribute strongly to sales performance.</li><li>Use customer performance analysis to support customer-focused decisions.</li><li>Track KPIs regularly to identify changes in business performance.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Deliverables</h4>
-                    <ul class="pf-bullets"><li>Interactive Power BI dashboard.</li><li>Data model and table relationships.</li><li>DAX measures and KPIs.</li><li>Time Intelligence calculations.</li></ul>
-                    </div>
+                    <div class="pf-block is-open" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="true" aria-controls="p0-project-overview" data-acc-toggle><span class="pf-acc-label">Project Overview</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p0-project-overview" data-acc-panel><p>This project analyzes car sales data to understand business performance, evaluate sales trends, and explore the contribution of different products and customers to overall results. The objective is to turn sales data into actionable business insights through interactive Power BI reporting.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p1-business-questions" data-acc-toggle><span class="pf-acc-label">Business Questions</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p1-business-questions" data-acc-panel hidden><ul class="pf-bullets"><li>How does sales performance change over time?</li><li>Which products contribute most to overall sales?</li><li>Which customers contribute most to business performance?</li><li>Are there noticeable growth or decline patterns across different periods?</li><li>How can key performance indicators help monitor sales performance?</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p2-tools-technologies" data-acc-toggle><span class="pf-acc-label">Tools &amp; Technologies</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p2-tools-technologies" data-acc-panel hidden><ul class="pf-bullets"><li>Power BI – Data analysis and interactive reporting.</li><li>DAX – Measures, KPIs, and analytical calculations.</li><li>Data Modeling – Relationships between data tables.</li><li>Time Intelligence – Period-over-period performance analysis.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p3-my-approach" data-acc-toggle><span class="pf-acc-label">My Approach</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p3-my-approach" data-acc-panel hidden><ol class="pf-steps"><li>Explored the available sales data and its structure.</li><li>Designed the data model and established relationships between tables.</li><li>Created DAX measures to calculate sales KPIs.</li><li>Applied Time Intelligence calculations to compare performance across periods.</li><li>Designed interactive report pages to analyze sales and business performance.</li></ol></div></div>
+                    <div class="pf-block pf-block-wide" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p4-analysis-areas" data-acc-toggle><span class="pf-acc-label">Analysis Areas</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p4-analysis-areas" data-acc-panel hidden><h5 class="pf-sub2">Sales Performance</h5><p>Analyzed sales trends and performance changes across different periods.</p><h5 class="pf-sub2">Product Analysis</h5><p>Evaluated product contributions to overall sales and identified important product categories.</p><h5 class="pf-sub2">Customer Analysis</h5><p>Explored customer contributions and purchasing patterns.</p><h5 class="pf-sub2">Time-Based Analysis</h5><p>Compared performance across periods to identify changes, growth, and decline patterns.</p></div></div>
+                    <div class="pf-block pf-block-wide" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p5-key-insights" data-acc-toggle><span class="pf-acc-label">Key Insights</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p5-key-insights" data-acc-panel hidden><ul class="pf-bullets"><li>Classic Cars is the strongest product line, and the 1992 Ferrari 360 Spider is the single best-selling product.</li><li>9.60M in sales and 3.83M profit came from 326 orders placed by just 122 customers, so a small set of accounts drives the result.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p6-business-recommendations" data-acc-toggle><span class="pf-acc-label">Business Recommendations</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p6-business-recommendations" data-acc-panel hidden><ul class="pf-bullets"><li>Monitor sales trends to support business planning.</li><li>Focus on products that contribute strongly to sales performance.</li><li>Use customer performance analysis to support customer-focused decisions.</li><li>Track KPIs regularly to identify changes in business performance.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p7-project-deliverables" data-acc-toggle><span class="pf-acc-label">Project Deliverables</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p7-project-deliverables" data-acc-panel hidden><ul class="pf-bullets"><li>Interactive Power BI dashboard.</li><li>Data model and table relationships.</li><li>DAX measures and KPIs.</li><li>Time Intelligence calculations.</li></ul></div></div>
                     </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-02" data-toggle data-cta="Open the data model and both pages">Open the data model and both pages</button>
@@ -783,26 +732,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                     <h3>Sales Analysis Project</h3>
                     <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">Power BI</span><span class="pf-tag">Power Query</span><span class="pf-tag">Data Modeling</span></div>
                     <div class="pf-prose">
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Overview</h4>
-                    <p>This project focuses on analyzing sales data to evaluate business performance, understand product and customer trends, and monitor key sales indicators.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
-                    <p>Excel, Power Query, Power BI, Data Modeling.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">My Approach</h4>
-                    <ul class="pf-bullets"><li>Used Power Query to clean and transform the sales data.</li><li>Prepared the data model for business analysis.</li><li>Analyzed sales performance across products, customers, and sales channels.</li><li>Developed interactive Power BI reports to present key performance indicators.</li></ul>
-                    </div>
-                    <div class="pf-block pf-block-wide">
-                    <h4 class="pf-sub">Key Insights</h4>
-                    <ul class="pf-bullets"><li>Identified products and sales channels contributing to business performance.</li><li>Explored customer and order trends to understand sales patterns.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Deliverables</h4>
-                    <ul class="pf-bullets"><li>Cleaned and transformed dataset.</li><li>Power BI data model.</li><li>Interactive sales analysis dashboard.</li></ul>
-                    </div>
+                    <div class="pf-block is-open" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="true" aria-controls="p0-project-overview" data-acc-toggle><span class="pf-acc-label">Project Overview</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p0-project-overview" data-acc-panel><p>This project focuses on analyzing sales data to evaluate business performance, understand product and customer trends, and monitor key sales indicators.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p1-tools-technologies" data-acc-toggle><span class="pf-acc-label">Tools &amp; Technologies</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p1-tools-technologies" data-acc-panel hidden><p>Excel, Power Query, Power BI, Data Modeling.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p2-my-approach" data-acc-toggle><span class="pf-acc-label">My Approach</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p2-my-approach" data-acc-panel hidden><ul class="pf-bullets"><li>Used Power Query to clean and transform the sales data.</li><li>Prepared the data model for business analysis.</li><li>Analyzed sales performance across products, customers, and sales channels.</li><li>Developed interactive Power BI reports to present key performance indicators.</li></ul></div></div>
+                    <div class="pf-block pf-block-wide" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p3-key-insights" data-acc-toggle><span class="pf-acc-label">Key Insights</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p3-key-insights" data-acc-panel hidden><ul class="pf-bullets"><li>Identified products and sales channels contributing to business performance.</li><li>Explored customer and order trends to understand sales patterns.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p4-project-deliverables" data-acc-toggle><span class="pf-acc-label">Project Deliverables</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p4-project-deliverables" data-acc-panel hidden><ul class="pf-bullets"><li>Cleaned and transformed dataset.</li><li>Power BI data model.</li><li>Interactive sales analysis dashboard.</li></ul></div></div>
                     </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-03" data-toggle data-cta="Open the data model and the page">Open the data model and the page</button>
@@ -847,26 +781,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                     <h3>Predictive Analytics for Global Salary Trends</h3>
                     <div class="pf-tags"><span class="pf-tag">Python</span><span class="pf-tag">Pandas</span><span class="pf-tag">NumPy</span><span class="pf-tag">Matplotlib</span><span class="pf-tag">Seaborn</span><span class="pf-tag">Scikit-learn</span></div>
                     <div class="pf-prose">
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Overview</h4>
-                    <p>This project explores global salary data to understand how different factors influence salary levels and uses machine learning models to predict salary trends.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
-                    <p>Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">My Approach</h4>
-                    <ul class="pf-bullets"><li>Explored and prepared a dataset containing over 6,700 records.</li><li>Performed data analysis and visualization to understand salary patterns and relationships.</li><li>Built and evaluated Decision Tree and Random Forest models.</li><li>Compared model performance to identify the more effective prediction approach.</li></ul>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Key Results</h4>
-                    <p>Achieved a validation R-squared of 0.91 with Random Forest against 0.86 for a single Decision Tree.</p>
-                    </div>
-                    <div class="pf-block">
-                    <h4 class="pf-sub">Project Deliverables</h4>
-                    <ul class="pf-bullets"><li>Python notebook.</li><li>Exploratory data analysis and visualizations.</li><li>Machine learning models and evaluation results.</li></ul>
-                    </div>
+                    <div class="pf-block is-open" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="true" aria-controls="p0-project-overview" data-acc-toggle><span class="pf-acc-label">Project Overview</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p0-project-overview" data-acc-panel><p>This project explores global salary data to understand how different factors influence salary levels and uses machine learning models to predict salary trends.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p1-tools-technologies" data-acc-toggle><span class="pf-acc-label">Tools &amp; Technologies</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p1-tools-technologies" data-acc-panel hidden><p>Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p2-my-approach" data-acc-toggle><span class="pf-acc-label">My Approach</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p2-my-approach" data-acc-panel hidden><ul class="pf-bullets"><li>Explored and prepared a dataset containing over 6,700 records.</li><li>Performed data analysis and visualization to understand salary patterns and relationships.</li><li>Built and evaluated Decision Tree and Random Forest models.</li><li>Compared model performance to identify the more effective prediction approach.</li></ul></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p3-key-results" data-acc-toggle><span class="pf-acc-label">Key Results</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p3-key-results" data-acc-panel hidden><p>Achieved a validation R-squared of 0.91 with Random Forest against 0.86 for a single Decision Tree.</p></div></div>
+                    <div class="pf-block" data-acc><h4 class="pf-sub pf-acc-h"><button type="button" class="pf-acc-btn" aria-expanded="false" aria-controls="p4-project-deliverables" data-acc-toggle><span class="pf-acc-label">Project Deliverables</span><span class="pf-acc-icon" aria-hidden="true"></span></button></h4><div class="pf-acc-panel" id="p4-project-deliverables" data-acc-panel hidden><ul class="pf-bullets"><li>Python notebook.</li><li>Exploratory data analysis and visualizations.</li><li>Machine learning models and evaluation results.</li></ul></div></div>
                     </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-04" data-toggle data-cta="Open the charts">Open the charts</button>
@@ -1336,6 +1255,48 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
     });
 })();
 
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function panelFor(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+  function setOpen(btn, open) {
+    var panel = panelFor(btn);
+    if (!panel) return;
+    var block = btn.closest('[data-acc]');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (block) block.classList.toggle('is-open', open);
+    if (reduce) { panel.hidden = !open; panel.style.height = ''; return; }
+    if (open) {
+      panel.hidden = false;
+      var h = panel.scrollHeight;
+      panel.style.height = '0px';
+      void panel.offsetHeight;
+      panel.style.height = h + 'px';
+      panel.addEventListener('transitionend', function done(e) {
+        if (e.propertyName !== 'height') return;
+        panel.style.height = 'auto';
+        panel.removeEventListener('transitionend', done);
+      });
+    } else {
+      panel.style.height = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
+      panel.style.height = '0px';
+      panel.addEventListener('transitionend', function done(e) {
+        if (e.propertyName !== 'height') return;
+        panel.hidden = true;
+        panel.style.height = '';
+        panel.removeEventListener('transitionend', done);
+      });
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-acc-toggle]'), function (btn) {
+    btn.addEventListener('click', function () {
+      setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+})();
 </script>
 </body>
 </html>
