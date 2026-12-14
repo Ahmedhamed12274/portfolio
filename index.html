@@ -478,6 +478,25 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
 }
 
 
+
+/* ---------- full-width project sections ---------- */
+.pf-grid-full { grid-template-columns: minmax(0, 1fr); }
+.pf-card-full { grid-column: auto; }
+.pf-card-full .pf-cover { height: clamp(240px, 36vw, 460px); }
+.pf-prose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 44px; align-items: start; margin-top: 10px; }
+.pf-block { padding-top: 15px; border-top: 1px solid var(--pf-hair); }
+.pf-block-wide { grid-column: 1 / -1; }
+.pf-block-wide > p, .pf-block-wide > .pf-bullets, .pf-block-wide > .pf-steps { max-width: 84ch; }
+.pf-prose p { margin: 0 0 12px; color: var(--pf-muted); font-size: 13.5px; line-height: 1.65; }
+.pf-prose p:last-child { margin-bottom: 0; }
+.pf-prose .pf-bullets { margin: 0 0 4px; }
+.pf-prose .pf-sub { margin: 0 0 10px; }
+.pf-prose .pf-steps { display: grid; gap: 7px; margin: 0 0 4px; padding: 0; list-style: none; counter-reset: pf-step; }
+.pf-prose .pf-steps li { position: relative; padding-left: 24px; color: var(--pf-muted); font-size: 13.5px; line-height: 1.6; }
+.pf-prose .pf-steps li::before { counter-increment: pf-step; content: counter(pf-step) "."; position: absolute; left: 0; top: 0; color: var(--pf-accent); font-family: var(--pf-mono); font-size: 11px; font-weight: 600; }
+.pf-sub2 { margin: 14px 0 6px; color: var(--pf-ink); font-family: var(--pf-display); font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
+.pf-sub2:first-child { margin-top: 0; }
+@media (max-width: 860px) { .pf-prose { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
 </style>
 </head>
 <body>
@@ -517,8 +536,8 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
             <h2>Selected work</h2>
             <p>Explore my data analytics portfolio, featuring three interactive Power BI projects and one Python-based data analysis project. Each Power BI project includes its report pages and underlying data model, while the Python project showcases the analysis, insights, and visualizations.</p>
         </div>
-        <div class="pf-grid">
-            <article class="pf-card pf-span-7" data-card>
+        <div class="pf-grid pf-grid-full">
+            <article class="pf-card pf-card-full" data-card>
                 <div class="pf-cover pf-cover-navy">
                     <div class="pf-cover-head">
                         <span class="pf-cover-chip">Project 01</span>
@@ -531,9 +550,47 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                 </div>
                 <div class="pf-body">
                     <p class="pf-num">11 report pages</p>
-                    <h3>Airlines Analysis Project</h3>
-                    <ul class="pf-bullets"><li>Imported source datasets from Excel into SQL Server to centralize data for analytical processing.</li><li>Performed data profiling, cleaning, and transformation using SQL Server, and created clean SQL views for reporting.</li><li>Used SQL Server Integration Services (SSIS) to support ETL workflows and data integration.</li><li>Designed analytical data models to organize airline, route, safety, accident, and customer review data.</li><li>Developed interactive Power BI dashboards and DAX measures to analyze airline operations, route networks, aviation safety, and customer satisfaction.</li></ul>
+                    <h3>Airline Data Analytics Project</h3>
                     <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
+                    <div class="pf-prose">
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Overview</h4>
+                    <p>This project focuses on analyzing the airline industry from three main perspectives: airline network operations, aviation safety, and customer experience. The goal is to transform raw airline datasets into meaningful insights that help evaluate airline operations, understand accident patterns, and assess passenger satisfaction.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Business Questions</h4>
+                    <ul class="pf-bullets"><li>How is airline route coverage distributed across airlines and countries?</li><li>Which airlines have inactive or discontinued operations?</li><li>What patterns can be observed in aviation accidents over time?</li><li>Which airlines receive lower passenger ratings and recommendation rates?</li><li>How do safety records and customer reviews vary across airlines?</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
+                    <ul class="pf-bullets"><li>SQL Server – Data exploration, cleaning, and transformation.</li><li>SSIS – ETL and data integration.</li><li>Power BI – Interactive dashboards and reporting.</li><li>DAX – KPIs and analytical calculations.</li><li>Excel – Source datasets.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">My Approach</h4>
+                    <ol class="pf-steps"><li>Imported the source datasets from Excel into SQL Server.</li><li>Explored, cleaned, and transformed the data using SQL Server.</li><li>Created clean analytical views for reporting.</li><li>Developed ETL workflows using SSIS.</li><li>Designed the analytical data model.</li><li>Built interactive Power BI dashboards and DAX measures.</li></ol>
+                    </div>
+                    <div class="pf-block pf-block-wide">
+                    <h4 class="pf-sub">Analysis Areas</h4>
+                    <h5 class="pf-sub2">Airline Network Analysis</h5>
+                    <p>Analyzed airline operating status, route coverage, destinations, and network distribution.</p>
+                    <h5 class="pf-sub2">Aviation Safety Analysis</h5>
+                    <p>Explored accident records across airlines, airports, and time periods to understand accident patterns and safety indicators.</p>
+                    <h5 class="pf-sub2">Customer Reviews Analysis</h5>
+                    <p>Evaluated passenger ratings, review trends, and recommendation rates to understand customer experience across airlines.</p>
+                    </div>
+                    <div class="pf-block pf-block-wide">
+                    <h4 class="pf-sub">Key Insights</h4>
+                    <ul class="pf-bullets"><li>Only 2.55K of the 12.19K airlines in the dataset are still active; 9.64K are defunct, so the data is dominated by historical carriers.</li><li>Passenger sentiment has fallen: the average rating is 5.60 before 2020 but 3.32 from 2020 onward, and only 43.37% of passengers recommend.</li><li>Service scores average 2.81, weakest on WiFi (2.20) and ground service (2.43).</li><li>Of 919 recorded accidents, 478 were hull losses, with 394 fatal events and 8,940 fatalities.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Business Recommendations</h4>
+                    <ul class="pf-bullets"><li>Review airline network coverage to support route planning decisions.</li><li>Use accident trends to identify areas for further safety investigation.</li><li>Prioritize customer experience improvements based on passenger feedback.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Deliverables</h4>
+                    <ul class="pf-bullets"><li>Interactive Power BI dashboards.</li><li>SQL Server analytical views.</li><li>SSIS ETL workflows.</li><li>Data model and DAX measures.</li></ul>
+                    </div>
+                    </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-01" data-toggle data-cta="Open the data model and all 11 pages">Open the data model and all 11 pages</button>
                     </div>
@@ -621,7 +678,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
             </div>
                 </div>
             </article>
-            <article class="pf-card pf-span-5" data-card>
+            <article class="pf-card pf-card-full" data-card>
                 <div class="pf-cover pf-cover-maroon">
                     <div class="pf-cover-head">
                         <span class="pf-cover-chip">Project 02</span>
@@ -635,8 +692,48 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                 <div class="pf-body">
                     <p class="pf-num">2 report pages</p>
                     <h3>Car Sales &amp; Business Performance Analysis</h3>
-                    <ul class="pf-bullets"><li>Prepared and transformed sales data using Power Query for business analysis and reporting.</li><li>Designed a data model in Power BI and established relationships between relevant tables.</li><li>Developed interactive dashboards and DAX measures to analyze sales performance, customers, products, and orders.</li><li>Applied DAX Time Intelligence calculations to compare performance across periods and identify sales trends.</li></ul>
                     <div class="pf-tags"><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
+                    <div class="pf-prose">
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Overview</h4>
+                    <p>This project analyzes car sales data to understand business performance, evaluate sales trends, and explore the contribution of different products and customers to overall results. The objective is to turn sales data into actionable business insights through interactive Power BI reporting.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Business Questions</h4>
+                    <ul class="pf-bullets"><li>How does sales performance change over time?</li><li>Which products contribute most to overall sales?</li><li>Which customers contribute most to business performance?</li><li>Are there noticeable growth or decline patterns across different periods?</li><li>How can key performance indicators help monitor sales performance?</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
+                    <ul class="pf-bullets"><li>Power BI – Data analysis and interactive reporting.</li><li>DAX – Measures, KPIs, and analytical calculations.</li><li>Data Modeling – Relationships between data tables.</li><li>Time Intelligence – Period-over-period performance analysis.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">My Approach</h4>
+                    <ol class="pf-steps"><li>Explored the available sales data and its structure.</li><li>Designed the data model and established relationships between tables.</li><li>Created DAX measures to calculate sales KPIs.</li><li>Applied Time Intelligence calculations to compare performance across periods.</li><li>Designed interactive report pages to analyze sales and business performance.</li></ol>
+                    </div>
+                    <div class="pf-block pf-block-wide">
+                    <h4 class="pf-sub">Analysis Areas</h4>
+                    <h5 class="pf-sub2">Sales Performance</h5>
+                    <p>Analyzed sales trends and performance changes across different periods.</p>
+                    <h5 class="pf-sub2">Product Analysis</h5>
+                    <p>Evaluated product contributions to overall sales and identified important product categories.</p>
+                    <h5 class="pf-sub2">Customer Analysis</h5>
+                    <p>Explored customer contributions and purchasing patterns.</p>
+                    <h5 class="pf-sub2">Time-Based Analysis</h5>
+                    <p>Compared performance across periods to identify changes, growth, and decline patterns.</p>
+                    </div>
+                    <div class="pf-block pf-block-wide">
+                    <h4 class="pf-sub">Key Insights</h4>
+                    <ul class="pf-bullets"><li>Classic Cars is the strongest product line, and the 1992 Ferrari 360 Spider is the single best-selling product.</li><li>9.60M in sales and 3.83M profit came from 326 orders placed by just 122 customers, so a small set of accounts drives the result.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Business Recommendations</h4>
+                    <ul class="pf-bullets"><li>Monitor sales trends to support business planning.</li><li>Focus on products that contribute strongly to sales performance.</li><li>Use customer performance analysis to support customer-focused decisions.</li><li>Track KPIs regularly to identify changes in business performance.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Deliverables</h4>
+                    <ul class="pf-bullets"><li>Interactive Power BI dashboard.</li><li>Data model and table relationships.</li><li>DAX measures and KPIs.</li><li>Time Intelligence calculations.</li></ul>
+                    </div>
+                    </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-02" data-toggle data-cta="Open the data model and both pages">Open the data model and both pages</button>
                     </div>
@@ -670,7 +767,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
             </div>
                 </div>
             </article>
-            <article class="pf-card pf-span-5" data-card>
+            <article class="pf-card pf-card-full" data-card>
                 <div class="pf-cover pf-cover-green">
                     <div class="pf-cover-head">
                         <span class="pf-cover-chip">Project 03</span>
@@ -684,8 +781,29 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                 <div class="pf-body">
                     <p class="pf-num">1 report page</p>
                     <h3>Sales Analysis Project</h3>
-                    <ul class="pf-bullets"><li>Used Excel to organize, inspect, and analyze sales data.</li><li>Cleaned and transformed raw data using Power Query to improve data consistency and prepare it for reporting.</li><li>Built a data model in Power BI and created relationships to support connected analysis.</li><li>Developed interactive reports to monitor sales performance and present key business metrics.</li></ul>
                     <div class="pf-tags"><span class="pf-tag">Excel</span><span class="pf-tag">Power BI</span><span class="pf-tag">Power Query</span><span class="pf-tag">Data Modeling</span></div>
+                    <div class="pf-prose">
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Overview</h4>
+                    <p>This project focuses on analyzing sales data to evaluate business performance, understand product and customer trends, and monitor key sales indicators.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
+                    <p>Excel, Power Query, Power BI, Data Modeling.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">My Approach</h4>
+                    <ul class="pf-bullets"><li>Used Power Query to clean and transform the sales data.</li><li>Prepared the data model for business analysis.</li><li>Analyzed sales performance across products, customers, and sales channels.</li><li>Developed interactive Power BI reports to present key performance indicators.</li></ul>
+                    </div>
+                    <div class="pf-block pf-block-wide">
+                    <h4 class="pf-sub">Key Insights</h4>
+                    <ul class="pf-bullets"><li>Identified products and sales channels contributing to business performance.</li><li>Explored customer and order trends to understand sales patterns.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Deliverables</h4>
+                    <ul class="pf-bullets"><li>Cleaned and transformed dataset.</li><li>Power BI data model.</li><li>Interactive sales analysis dashboard.</li></ul>
+                    </div>
+                    </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-03" data-toggle data-cta="Open the data model and the page">Open the data model and the page</button>
                     </div>
@@ -713,7 +831,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
             </div>
                 </div>
             </article>
-            <article class="pf-card pf-span-7" data-card>
+            <article class="pf-card pf-card-full" data-card>
                 <div class="pf-cover pf-cover-indigo">
                     <div class="pf-cover-head">
                         <span class="pf-cover-chip">Project 04</span>
@@ -727,8 +845,29 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                 <div class="pf-body">
                     <p class="pf-num">Validation R2 0.91</p>
                     <h3>Predictive Analytics for Global Salary Trends</h3>
-                    <ul class="pf-bullets"><li>Cleaned and preprocessed a dataset of 6,700+ records; engineered features to identify key salary determinants across occupation, age, gender, experience, and education.</li><li>Analyzed correlations between income and factors such as experience, job title, and education to extract actionable insights.</li><li>Built and optimized Decision Tree and Random Forest regression models to predict salaries, where Random Forest reached a validation R2 of about 0.91 against about 0.86 for a single Decision Tree.</li></ul>
                     <div class="pf-tags"><span class="pf-tag">Python</span><span class="pf-tag">Pandas</span><span class="pf-tag">NumPy</span><span class="pf-tag">Matplotlib</span><span class="pf-tag">Seaborn</span><span class="pf-tag">Scikit-learn</span></div>
+                    <div class="pf-prose">
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Overview</h4>
+                    <p>This project explores global salary data to understand how different factors influence salary levels and uses machine learning models to predict salary trends.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Tools &amp; Technologies</h4>
+                    <p>Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">My Approach</h4>
+                    <ul class="pf-bullets"><li>Explored and prepared a dataset containing over 6,700 records.</li><li>Performed data analysis and visualization to understand salary patterns and relationships.</li><li>Built and evaluated Decision Tree and Random Forest models.</li><li>Compared model performance to identify the more effective prediction approach.</li></ul>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Key Results</h4>
+                    <p>Achieved a validation R-squared of 0.91 with Random Forest against 0.86 for a single Decision Tree.</p>
+                    </div>
+                    <div class="pf-block">
+                    <h4 class="pf-sub">Project Deliverables</h4>
+                    <ul class="pf-bullets"><li>Python notebook.</li><li>Exploratory data analysis and visualizations.</li><li>Machine learning models and evaluation results.</li></ul>
+                    </div>
+                    </div>
                     <div class="pf-foot">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-04" data-toggle data-cta="Open the charts">Open the charts</button>
                 <span class="pf-view"><a href="https://nbviewer.org/github/Ahmedhamed12274/Salary-Prediction/blob/main/Salary%20Prediction.ipynb">View project</a></span>
