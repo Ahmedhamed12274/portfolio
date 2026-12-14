@@ -506,6 +506,37 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
 .pf-acc-panel { overflow: hidden; transition: height 0.28s ease; }
 @media (prefers-reduced-motion: reduce) { .pf-acc-panel { transition: none; } }
 @media (max-width: 860px) { .pf-prose { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+/* ---------- top bar hides while scrolling down ---------- */
+.pf-top {
+    transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.pf-top.is-hidden {
+    transform: translateY(-150%);
+    opacity: 0;
+    pointer-events: none;
+}
+.pf-top:focus-within {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+.pf-section,
+.pf-hero {
+    scroll-margin-top: 96px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .pf-top { transition: none; }
+}
+
+/* ---------- accordion headings read as clickable sections ---------- */
+.pf-acc-label {
+    color: var(--pf-ink);
+    font-weight: 700;
+}
+.pf-acc-btn:hover .pf-acc-label {
+    color: var(--pf-accent-deep);
+}
 </style>
 </head>
 <body>
@@ -1295,6 +1326,34 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
     btn.addEventListener('click', function () {
       setOpen(btn, btn.getAttribute('aria-expanded') !== 'true');
     });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var bar = document.querySelector('.pf-top');
+  if (!bar) return;
+  var menuNav = document.getElementById('pf-mobile-nav');
+  var lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (menuNav && !menuNav.hidden) {
+      bar.classList.remove('is-hidden');
+      lastY = y;
+      return;
+    }
+    if (y <= 16) {
+      bar.classList.remove('is-hidden');
+    } else if (y > lastY + 4) {
+      bar.classList.add('is-hidden');
+    } else if (y < lastY - 4) {
+      bar.classList.remove('is-hidden');
+    }
+    if (Math.abs(y - lastY) > 4) { lastY = y; }
+  }, { passive: true });
+  bar.addEventListener('focusin', function () {
+    bar.classList.remove('is-hidden');
   });
 })();
 </script>
