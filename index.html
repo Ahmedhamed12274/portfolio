@@ -1552,6 +1552,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
       index = (n + pages.length) % pages.length;
       img.src = pages[index].src;
       img.alt = pages[index].alt;
+      img.setAttribute('aria-label', 'Open full-size image: ' + pages[index].alt);
       counter.textContent = (index + 1) + ' / ' + pages.length;
     }
     show(index);
