@@ -205,7 +205,8 @@ body, .file-card { background-color: #F7F8FA; background-image: none; }
     background: #FFFFFF; overflow: hidden;
     box-shadow: 0 -10px 34px rgba(4, 10, 22, 0.34);
 }
-.pf-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.pf-cover-img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: zoom-in; }
+.pf-cover-img:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -3px; }
 .pf-num .pf-sep { padding: 0 6px; }
 .pf-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: clamp(16px, 2.2vw, 22px); }
 .pf-num { color: var(--pf-muted); font-family: var(--pf-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -481,8 +482,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
 
 @media (max-width: 640px) {
     .page { padding: 16px; }
-    .pf-viewer { grid-template-columns: 40px minmax(0, 1fr) 40px; padding: 10px 8px 16px; }
-    .pf-viewer-nav { width: 36px; height: 36px; font-size: 18px; }
+    .pf-viewer { grid-template-columns: minmax(0, 1fr); padding: 10px 8px 16px; }
+    .pf-viewer-figure { grid-column: 1; }
+    .pf-viewer-nav { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); width: 40px; height: 40px; font-size: 20px; background: rgba(9, 15, 26, 0.62); }
+    .pf-viewer-prev { left: 8px; }
+    .pf-viewer-next { right: 8px; }
     .pf-viewer-img { max-height: calc(100vh - 130px); }
 }
 
@@ -807,7 +811,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
                 <div class="pf-body">
                     <p class="pf-num">2 report pages</p>
                     <h3>Car Sales &amp; Business Performance Analysis</h3>
-                    <div class="pf-tags"><span class="pf-tag">SQL Server</span><span class="pf-tag">SSIS</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
+                    <div class="pf-tags"><span class="pf-tag">SQL Server</span><span class="pf-tag">Power BI</span><span class="pf-tag">DAX</span><span class="pf-tag">Power Query</span></div>
                     <div class="pf-foot pf-foot-top">
                         <button type="button" class="pf-btn pf-btn-quiet" aria-expanded="false" aria-controls="project-03" data-toggle data-cta="Open the data model and both pages">Open the data model and both pages</button>
                     </div>
@@ -1271,7 +1275,7 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
 </div>
 </div>
 
-<div class="pf-viewer" id="pf-viewer" hidden>
+<div class="pf-viewer" id="pf-viewer" role="dialog" aria-modal="true" aria-label="Image viewer" tabindex="-1" hidden>
     <div class="pf-viewer-bar">
         <p class="pf-viewer-title"></p>
         <button type="button" class="pf-viewer-close" aria-label="Close">Close</button>
@@ -1340,8 +1344,11 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
     var viewerImg = viewer.querySelector('.pf-viewer-img');
     var viewerCap = viewer.querySelector('.pf-viewer-cap');
     var viewerTitle = viewer.querySelector('.pf-viewer-title');
+    var closeButton = viewer.querySelector('.pf-viewer-close');
     var shots = [];
     var index = 0;
+    var opener = null;
+    var previousOverflow = '';
 
     function show(i) {
         index = (i + shots.length) % shots.length;
@@ -1350,14 +1357,28 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
         viewerImg.alt = shot.alt;
         viewerCap.textContent = shot.caption;
         viewerTitle.textContent = shot.title + ' · ' + (index + 1) + ' / ' + shots.length;
+        viewer.setAttribute('aria-label', shot.title + ', image ' + (index + 1) + ' of ' + shots.length);
         viewer.querySelector('.pf-viewer-prev').hidden = shots.length < 2;
         viewer.querySelector('.pf-viewer-next').hidden = shots.length < 2;
     }
 
+    function open(items, startIndex, trigger) {
+        if (!items.length) return;
+        shots = items;
+        opener = trigger;
+        previousOverflow = document.body.style.overflow;
+        viewer.hidden = false;
+        document.body.style.overflow = 'hidden';
+        show(startIndex);
+        closeButton.focus();
+    }
+
     function close() {
         viewer.hidden = true;
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousOverflow;
         viewerImg.removeAttribute('src');
+        if (opener && typeof opener.focus === 'function') opener.focus();
+        opener = null;
     }
 
     document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
@@ -1372,15 +1393,43 @@ body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeL
             var button = figure.querySelector('.pf-shot-open');
             if (!button) return;
             button.addEventListener('click', function () {
-                shots = items;
-                viewer.hidden = false;
-                document.body.style.overflow = 'hidden';
-                show(i);
+                open(items, i, button);
             });
         });
     });
 
-    viewer.querySelector('.pf-viewer-close').addEventListener('click', close);
+    // Card covers use the same image sequence as their visible page pager.
+    document.querySelectorAll('[data-card] .pf-cover-img').forEach(function (img) {
+        var card = img.closest('[data-card]');
+        if (!card) return;
+        var items = [];
+        card.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+            var title = gallery.getAttribute('data-title') || '';
+            if (/data model/i.test(title)) return;
+            gallery.querySelectorAll('.pf-shot').forEach(function (figure) {
+                var pageImg = figure.querySelector('img');
+                var cap = figure.querySelector('.pf-shot-cap');
+                items.push({ src: pageImg.getAttribute('src'), alt: pageImg.getAttribute('alt') || '', caption: cap ? cap.textContent : '', title: title });
+            });
+        });
+        img.setAttribute('role', 'button');
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('aria-label', 'Open full-size image: ' + (img.alt || 'project screenshot'));
+        function openCover() {
+            var currentSrc = img.getAttribute('src');
+            var currentIndex = items.findIndex(function (item) { return item.src === currentSrc; });
+            open(items, currentIndex < 0 ? 0 : currentIndex, img);
+        }
+        img.addEventListener('click', openCover);
+        img.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openCover();
+            }
+        });
+    });
+
+    closeButton.addEventListener('click', close);
     viewer.querySelector('.pf-viewer-prev').addEventListener('click', function () { show(index - 1); });
     viewer.querySelector('.pf-viewer-next').addEventListener('click', function () { show(index + 1); });
     viewer.addEventListener('click', function (event) {
